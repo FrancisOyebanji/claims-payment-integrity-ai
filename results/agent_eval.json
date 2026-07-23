@@ -1,0 +1,32 @@
+{
+  "sample": 400,
+  "precision": 0.735,
+  "recall": 0.98,
+  "tp": 50,
+  "fp": 18,
+  "tn": 331,
+  "fn": 1,
+  "example_investigations": [
+    {
+      "claim_id": "C004242",
+      "true_label": "duplicate",
+      "determination": "DENY",
+      "reason": "duplicate within 7-day window (PI-DUP)",
+      "n_tool_calls": 4
+    },
+    {
+      "claim_id": "C007113",
+      "true_label": "upcoding",
+      "determination": "PEND",
+      "reason": "possible upcoding \u2014 medical-record review (PI-UPC/PI-EM)",
+      "n_tool_calls": 4
+    },
+    {
+      "claim_id": "C004267",
+      "true_label": "unbundling",
+      "determination": "DENY",
+      "reason": "unbundled components should reprice to bundle (PI-UNB)",
+      "n_tool_calls": 4
+    }
+  ]
+}

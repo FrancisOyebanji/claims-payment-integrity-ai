@@ -1,0 +1,27 @@
+{
+  "n_claims": 9351,
+  "issue_rate": 0.1206,
+  "with_embedding": {
+    "roc_auc": 0.9745,
+    "pr_auc": 0.9002,
+    "precision": 0.7454,
+    "recall": 0.7163,
+    "f1": 0.7306,
+    "lift_at_10pct": 6.76
+  },
+  "engineered_only": {
+    "roc_auc": 0.9782,
+    "pr_auc": 0.9149
+  },
+  "embedding_pr_auc_gain": -0.0146,
+  "top_features": {
+    "has_top_em": 0.428,
+    "unbundled": 0.3758,
+    "dup_window": 0.1788,
+    "provider_upcode_rate": 0.0022,
+    "emb_4": 0.0021,
+    "emb_15": 0.0018,
+    "emb_3": 0.0017,
+    "emb_11": 0.0012
+  }
+}

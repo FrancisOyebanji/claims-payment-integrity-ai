@@ -1,0 +1,6 @@
+numpy>=1.24
+scikit-learn>=1.3
+pytest>=7.0
+# Optional — to wire the agent planner to a live LLM:
+# langchain>=0.2
+# anthropic>=0.40
