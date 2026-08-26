@@ -1,0 +1,25 @@
+{
+  "fraud_rate": 0.0368,
+  "roc_auc": 0.8429,
+  "pr_auc": 0.3758,
+  "at_0_5pct_budget": {
+    "alert_budget_pct": 0.5,
+    "alerts": 90,
+    "precision": 0.8667,
+    "recall": 0.1176,
+    "frauds_caught": 78
+  },
+  "at_1pct_budget": {
+    "alert_budget_pct": 1.0,
+    "alerts": 180,
+    "precision": 0.7333,
+    "recall": 0.1991,
+    "frauds_caught": 132
+  },
+  "top_features": {
+    "amount_zscore": 0.3935,
+    "amount": 0.3071,
+    "geo_mismatch": 0.1008,
+    "merchant_risk": 0.0812
+  }
+}

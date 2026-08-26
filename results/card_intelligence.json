@@ -1,0 +1,192 @@
+{
+  "underwriting": {
+    "model": "gradient_boosting",
+    "n_dev": 30000,
+    "n_oot": 12000,
+    "in_time_validation": {
+      "roc_auc": 0.6957,
+      "gini": 0.3914,
+      "ks_statistic": 0.2859,
+      "confusion_matrix_at_cutoff": {
+        "cutoff": 0.5,
+        "tp": 228,
+        "fp": 174,
+        "tn": 6730,
+        "fn": 1868
+      },
+      "scorecard_bands": [
+        {
+          "band": 1,
+          "n": 900,
+          "avg_score": 0.0806,
+          "bad_rate": 0.06
+        },
+        {
+          "band": 2,
+          "n": 900,
+          "avg_score": 0.1151,
+          "bad_rate": 0.1278
+        },
+        {
+          "band": 3,
+          "n": 900,
+          "avg_score": 0.1397,
+          "bad_rate": 0.1267
+        },
+        {
+          "band": 4,
+          "n": 900,
+          "avg_score": 0.1647,
+          "bad_rate": 0.1711
+        },
+        {
+          "band": 5,
+          "n": 900,
+          "avg_score": 0.1923,
+          "bad_rate": 0.1778
+        },
+        {
+          "band": 6,
+          "n": 900,
+          "avg_score": 0.2218,
+          "bad_rate": 0.2467
+        },
+        {
+          "band": 7,
+          "n": 900,
+          "avg_score": 0.2563,
+          "bad_rate": 0.2289
+        },
+        {
+          "band": 8,
+          "n": 900,
+          "avg_score": 0.3004,
+          "bad_rate": 0.3167
+        },
+        {
+          "band": 9,
+          "n": 900,
+          "avg_score": 0.3672,
+          "bad_rate": 0.3678
+        },
+        {
+          "band": 10,
+          "n": 900,
+          "avg_score": 0.5124,
+          "bad_rate": 0.5056
+        }
+      ],
+      "bad_rate_monotonic": true
+    },
+    "out_of_time_backtest": {
+      "roc_auc": 0.6995,
+      "gini": 0.3991,
+      "ks_statistic": 0.2908,
+      "confusion_matrix_at_cutoff": {
+        "cutoff": 0.5,
+        "tp": 724,
+        "fp": 484,
+        "tn": 7935,
+        "fn": 2857
+      },
+      "scorecard_bands": [
+        {
+          "band": 1,
+          "n": 1200,
+          "avg_score": 0.1016,
+          "bad_rate": 0.0833
+        },
+        {
+          "band": 2,
+          "n": 1200,
+          "avg_score": 0.1457,
+          "bad_rate": 0.1417
+        },
+        {
+          "band": 3,
+          "n": 1200,
+          "avg_score": 0.1797,
+          "bad_rate": 0.1858
+        },
+        {
+          "band": 4,
+          "n": 1200,
+          "avg_score": 0.2125,
+          "bad_rate": 0.2275
+        },
+        {
+          "band": 5,
+          "n": 1200,
+          "avg_score": 0.2467,
+          "bad_rate": 0.2475
+        },
+        {
+          "band": 6,
+          "n": 1200,
+          "avg_score": 0.2836,
+          "bad_rate": 0.325
+        },
+        {
+          "band": 7,
+          "n": 1200,
+          "avg_score": 0.3249,
+          "bad_rate": 0.3333
+        },
+        {
+          "band": 8,
+          "n": 1200,
+          "avg_score": 0.3782,
+          "bad_rate": 0.3883
+        },
+        {
+          "band": 9,
+          "n": 1200,
+          "avg_score": 0.4508,
+          "bad_rate": 0.4517
+        },
+        {
+          "band": 10,
+          "n": 1200,
+          "avg_score": 0.5968,
+          "bad_rate": 0.6
+        }
+      ],
+      "bad_rate_monotonic": true
+    },
+    "scorecard_baseline_auc": 0.6991,
+    "population_stability_index_dev_vs_oot": 0.188,
+    "top_risk_drivers": {
+      "fico_proxy": 0.3749,
+      "utilization": 0.1979,
+      "num_delinquencies_24m": 0.1376,
+      "inquiries_6m": 0.0727,
+      "dti": 0.0632
+    },
+    "psi_interpretation": "moderate shift"
+  },
+  "fraud": {
+    "fraud_rate": 0.0368,
+    "roc_auc": 0.8429,
+    "pr_auc": 0.3758,
+    "at_0_5pct_budget": {
+      "alert_budget_pct": 0.5,
+      "alerts": 90,
+      "precision": 0.8667,
+      "recall": 0.1176,
+      "frauds_caught": 78
+    },
+    "at_1pct_budget": {
+      "alert_budget_pct": 1.0,
+      "alerts": 180,
+      "precision": 0.7333,
+      "recall": 0.1991,
+      "frauds_caught": 132
+    },
+    "top_features": {
+      "amount_zscore": 0.3935,
+      "amount": 0.3071,
+      "geo_mismatch": 0.1008,
+      "merchant_risk": 0.0812
+    }
+  }
+}

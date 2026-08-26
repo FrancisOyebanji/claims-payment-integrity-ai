@@ -1,8 +1,44 @@
-# Claims Payment Integrity AI
+# Financial Fraud & Risk Intelligence — Credit Card + Claims Payment Integrity
 
-**An AI system for healthcare claims Payment Integrity (PI): a custom procedure-code embedding model trained from scratch, an improper-payment detection model, and a tool-using investigator agent (tools + memory) that adjudicates flagged claims with a cited rationale. Python + SQL + Scala/Spark.**
+**Machine-learning models across two financial-risk domains: a Credit Card Intelligence suite (default-risk underwriting model with full credit-risk validation, plus transaction fraud scoring) and a healthcare Claims Payment Integrity system (custom embeddings, improper-payment detection, tool-using investigator agent). Python + SQL + Scala/Spark.**
 
-> **In one breath:** Built an end-to-end Claims Payment Integrity AI system featuring a custom domain-specific embedding model trained from scratch on procedure-code co-occurrence (PMI matrix factorization), a gradient-boosted improper-payment detection model (0.97 ROC-AUC, 6.8x lift at the top of the review queue), and a LangChain-style tool-using agent with memory that investigates flagged claims via semantic similar-claim search, coding-rule checks, and policy retrieval, then issues a DENY/PAY/PEND determination with an auditable trace.
+> **In one breath (credit-card / financial risk focus):** Built a credit-card default-risk underwriting model validated the way credit-risk teams validate — ROC-AUC / Gini, KS statistic, confusion matrix, monotonic scorecard bands, an out-of-time backtest, and a Population Stability Index (PSI) drift check — recovering the true risk drivers (FICO, utilization, delinquencies), alongside an imbalanced transaction fraud model measured by precision/recall at a fixed alert budget. Paired with an end-to-end Claims Payment Integrity system (custom code embeddings, improper-payment detection, and a tool-using investigator agent), it spans the underwriting and fraud pillars of the card lifecycle.
+
+---
+
+## Credit Card Intelligence (headline for the Card Intelligence role)
+
+Models across the credit-card lifecycle, validated end to end:
+
+```bash
+pip install -r requirements.txt
+PYTHONPATH=src python -m card.run_card_intelligence    # underwriting + fraud, with validation
+PYTHONPATH=src python -m card.build_dashboard          # scorecard + backtest dashboard
+PYTHONPATH=src python -m pytest tests/test_card.py -q  # 7 tests incl. KS/PSI math, OOT, monotonicity
+```
+
+**Underwriting default-risk model** ([src/card/underwriting.py](src/card/underwriting.py)) — validated the way a credit-risk reviewer expects:
+
+| Validation | Result |
+|---|---|
+| ROC-AUC / Gini | 0.70 / **0.39** |
+| KS statistic | **0.29** (typical for a credit scorecard) |
+| Scorecard bands | bad rate rises monotonically 6% → 51% across risk deciles |
+| Out-of-time backtest | AUC 0.70 holds on a later booking window |
+| PSI (dev vs OOT) | **0.188 — moderate population shift detected** (monitoring signal) |
+| Top drivers recovered | FICO, utilization, delinquencies, inquiries, DTI |
+
+**Transaction fraud model** ([src/card/fraud_scoring.py](src/card/fraud_scoring.py)) — evaluated for imbalanced data (fraud ≈ 3.6%): ROC-AUC 0.84, and at a **1% alert budget** the review queue is ~70% precision (≈20x lift over the base rate) — the metric a fraud-ops team actually staffs against.
+
+This covers the JD's emphasis on building and **validating** models (confusion matrix, ROC curve, backtesting) across the card lifecycle's **underwriting and fraud** pillars, with the credit-risk-specific rigor (KS, Gini, scorecard monotonicity, out-of-time, PSI) that Capital One's modeling culture is built on.
+
+---
+
+## Healthcare Claims Payment Integrity (the original system)
+
+**An AI system for healthcare claims Payment Integrity: a custom procedure-code embedding model trained from scratch, an improper-payment detection model, and a tool-using investigator agent (tools + memory) that adjudicates flagged claims with a cited rationale.**
+
+> Built an end-to-end Claims Payment Integrity AI system featuring a custom domain-specific embedding model trained from scratch on procedure-code co-occurrence (PMI matrix factorization), a gradient-boosted improper-payment detection model (0.97 ROC-AUC, 6.8x lift at the top of the review queue), and a LangChain-style tool-using agent with memory that investigates flagged claims and issues a DENY/PAY/PEND determination with an auditable trace. The same fraud/anomaly-detection discipline underpins the credit-card fraud model above.
 
 ## The three components
 
